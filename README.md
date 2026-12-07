@@ -32,37 +32,70 @@ A comprehensive web application designed to streamline the campus placement proc
 
 ## 📦 Installation & Setup
 
+### Prerequisites
+- **Node.js** (v18+ recommended) and **npm**
+- **MongoDB** *(optional — the app automatically runs in Mock Data mode in local development if no `MONGO_URI` is set)*
+
 1. **Clone the repository**
    ```bash
    git clone https://github.com/Chintugoud-create/PLACEMENT-PORTOL.git
    cd PLACEMENT-PORTOL
    ```
 
-2. **Backend Setup**
+2. **Install dependencies**
+   This repository uses npm workspaces (`client` and `server`), so you can install all dependencies from the project root:
    ```bash
-   cd server
    npm install
    ```
-   * Create a `.env` file inside the `server` directory based on `.env.example`.
-   * Configure your `SMTP_USER` and `SMTP_PASS` in the `.env` to enable email notifications.
-   * Start the backend server:
-   ```bash
-   npm run dev
-   ```
 
-3. **Frontend Setup**
+3. **Environment configuration (optional)**
+   If you want to connect to MongoDB, customize the JWT secret, or enable email notifications, create `server/.env` from `server/.env.example`:
    ```bash
-   # Open a new terminal
-   cd client
-   npm install
+   cp server/.env.example server/.env
    ```
-   * Start the React development server:
-   ```bash
-   npm run dev
-   ```
+   Then update the values in `server/.env`:
+   - `PORT` (defaults to `5000`)
+   - `MONGO_URI` (e.g., `mongodb://localhost:27017/alts-placement-portal`)
+   - `JWT_SECRET`
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (for NodeMailer email notifications)
 
-4. **Access the application**
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+   > **Note:** If you skip this step in local development, the backend automatically runs in **Mock Data mode** without requiring MongoDB.
+
+## ▶️ How to Run the Project
+
+### Development Mode (Recommended)
+Run the backend and frontend in two separate terminals from the project root:
+
+**Terminal 1 — Start the Backend API (`http://localhost:5000`):**
+```bash
+npm run dev --workspace=server
+```
+*(Starts Express with `nodemon`; check API health at [http://localhost:5000/api/health](http://localhost:5000/api/health).)*
+
+**Terminal 2 — Start the Frontend (`http://localhost:3000`):**
+```bash
+npm run dev --workspace=client
+```
+*(Starts Vite on port `3000` and proxies `/api` and `/uploads` requests to `http://localhost:5000`.)*
+
+Alternatively, you can run `npm run dev` directly inside the `server/` and `client/` directories.
+
+### Production Build & Start
+From the project root:
+```bash
+# Build the React frontend (outputs to client/dist)
+npm run build
+
+# Start the backend server
+npm start
+```
+To preview the built frontend locally:
+```bash
+npm run preview --workspace=client
+```
+
+### Access the Application
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🔑 Default Mock Accounts
 
